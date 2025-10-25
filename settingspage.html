@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    label {
+      font-size: 18px;
+    }
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Game Settings</h2>
+  <label>
+    <input type="checkbox" id="autoOpenCheckbox" /> Auto Open Game
+  </label>
+
+  <script>
+    const checkbox = document.getElementById('autoOpenCheckbox');
+
+    // Load the saved setting when the page loads
+    const savedSetting = localStorage.getItem('autoOpen');
+    checkbox.checked = savedSetting === 'true';
+
+    // Save the setting whenever the toggle is changed
+    checkbox.addEventListener('change', () => {
+      localStorage.setItem('autoOpen', checkbox.checked);
+    });
+  </script>
+</body>
+</html>
